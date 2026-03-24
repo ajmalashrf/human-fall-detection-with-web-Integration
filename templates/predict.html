@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Prediction | Human Fall Detection{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Fall Prediction from Image</h2>
+    <p>Upload a frame/image and click prediction to detect potential fall posture.</p>
+
+    <form method="POST" enctype="multipart/form-data" class="form-grid">
+        <label>Select image</label>
+        <input type="file" name="image" accept="image/*" required />
+        <button type="submit">Predict Fall</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <h3>Result: {{ result }}</h3>
+            <p>Confidence: {{ '%.2f'|format(confidence * 100) }}%</p>
+            {% if image_path %}
+                <img src="{{ image_path }}" alt="prediction output" class="result-image" />
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Webcam | Human Fall Detection{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Live Webcam Fall Detection</h2>
+    <p>Ensure webcam permissions are enabled in your environment.</p>
+    <img class="webcam-feed" src="{{ url_for('video_feed') }}" alt="live webcam feed" />
+</section>
+{% endblock %}

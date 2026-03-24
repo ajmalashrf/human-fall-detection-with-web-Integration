@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Home | Human Fall Detection{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>AI-Powered Fall Detection Monitoring</h2>
+        <p>
+            This platform helps detect possible human falls from camera/video frames and
+            raises immediate alerts for faster response in homes, clinics, and care centers.
+        </p>
+        <div class="actions">
+            <a class="primary-btn" href="{{ url_for('predict') }}">Go to Prediction</a>
+            <a class="secondary-btn" href="{{ url_for('webcam') }}">Open Live Webcam</a>
+        </div>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Preprocessing</h3>
+            <p>Uses OpenCV filters and contour extraction on incoming frames.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Fall Alerting</h3>
+            <p>Highlights likely falls and displays visible emergency notifications.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Web Integration</h3>
+            <p>Flask-based dashboard with login, prediction, and live feed modules.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
